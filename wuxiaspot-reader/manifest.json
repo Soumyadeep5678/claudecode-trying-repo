@@ -1,0 +1,44 @@
+{
+  "manifest_version": 3,
+  "name": "WuxiaSpot Auto Reader",
+  "version": "1.0.0",
+  "description": "Auto-reads WuxiaSpot novels aloud using TTS, even with screen locked. Auto-advances to next chapter.",
+  "permissions": [
+    "activeTab",
+    "scripting",
+    "storage",
+    "offscreen",
+    "tts",
+    "tabs"
+  ],
+  "host_permissions": [
+    "https://wuxiaspot.com/*",
+    "https://www.wuxiaspot.com/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://wuxiaspot.com/*",
+        "https://www.wuxiaspot.com/*"
+      ],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  }
+}
